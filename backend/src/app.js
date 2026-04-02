@@ -1,30 +1,29 @@
-const express = require('express');
-const cors = require('cors');
-const taskRoutes = require('./routes/tasks');
+const express = require("express");
+const cors = require("cors");
+const taskRoutes = require("./routes/tasks");
 
 const app = express();
 
-// Middleware
+// My middleware
 app.use(cors());
 app.use(express.json());
 
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+// My health check
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
-// Routes
-app.use('/api/tasks', taskRoutes);
+// My routes
+app.use("/api/tasks", taskRoutes);
 
-// 404 handler
 app.use((req, res) => {
-  res.status(404).json({ error: 'Endpoint not found' });
+  res.status(404).json({ error: "Endpoint not found" });
 });
 
-// Global error handler
+// My global error handler
 app.use((err, req, res, next) => {
-  console.error('Unhandled error:', err.message);
-  res.status(500).json({ error: 'Internal server error' });
+  console.error("Unhandled error:", err.message);
+  res.status(500).json({ error: "Internal server error" });
 });
 
 module.exports = app;

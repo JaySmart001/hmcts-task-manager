@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
 const EMPTY_FORM = {
-  title: '',
-  description: '',
-  status: 'TODO',
-  due_date: '',
+  title: "",
+  description: "",
+  status: "TODO",
+  due_date: "",
 };
 
 export default function TaskForm({ onSubmit, editingTask, onCancel }) {
@@ -13,12 +13,10 @@ export default function TaskForm({ onSubmit, editingTask, onCancel }) {
   useEffect(() => {
     if (editingTask) {
       setForm({
-        title: editingTask.title || '',
-        description: editingTask.description || '',
-        status: editingTask.status || 'TODO',
-        due_date: editingTask.due_date
-          ? editingTask.due_date.slice(0, 16) // trim to datetime-local format
-          : '',
+        title: editingTask.title || "",
+        description: editingTask.description || "",
+        status: editingTask.status || "TODO",
+        due_date: editingTask.due_date ? editingTask.due_date.slice(0, 16) : "",
       });
     } else {
       setForm(EMPTY_FORM);
@@ -46,7 +44,7 @@ export default function TaskForm({ onSubmit, editingTask, onCancel }) {
 
   return (
     <div className="task-form">
-      <h2>{editingTask ? 'Edit Task' : 'Create New Task'}</h2>
+      <h2>{editingTask ? "Edit Task" : "Create New Task"}</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-row">
           <div className="form-group">
@@ -108,10 +106,14 @@ export default function TaskForm({ onSubmit, editingTask, onCancel }) {
 
         <div className="form-actions">
           <button type="submit" className="btn btn-primary">
-            {editingTask ? 'Save Changes' : 'Create Task'}
+            {editingTask ? "Save Changes" : "Create Task"}
           </button>
           {editingTask && (
-            <button type="button" className="btn btn-secondary" onClick={onCancel}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={onCancel}
+            >
               Cancel
             </button>
           )}

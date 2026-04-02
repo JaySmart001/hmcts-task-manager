@@ -1,31 +1,12 @@
-# HMCTS Case Task Manager
+# HMCTS Task Manager
 
-A full-stack task management system built for the HMCTS Developer Technical Test. Caseworkers can create, view, update, and delete tasks through a clean web interface backed by a RESTful API.
+Task management app for the HMCTS developer challenge. Caseworkers can create, edit and delete tasks. Built with Express on the backend and React on the frontend.
 
-## Architecture
+## Setup
 
-```
-hmcts-task-manager/
-├── backend/          # Node.js + Express API with SQLite
-│   ├── src/
-│   │   ├── controllers/   # Request handlers
-│   │   ├── middleware/     # Validation rules
-│   │   ├── models/         # Data access layer
-│   │   ├── routes/         # API route definitions
-│   │   ├── app.js          # Express app configuration
-│   │   ├── database.js     # SQLite database setup
-│   │   └── server.js       # Entry point
-│   └── tests/              # Jest + Supertest unit tests
-├── frontend/         # React single-page application
-│   └── src/
-│       ├── components/     # TaskForm, TaskCard
-│       └── services/       # API client
-└── README.md
-```
+You need Node.js v18 or above.
 
-## Quick Start
-
-### 1. Start the backend
+Start the backend:
 
 ```bash
 cd backend
@@ -33,9 +14,7 @@ npm install
 npm run dev
 ```
 
-The API runs on `http://localhost:4000`.
-
-### 2. Start the frontend
+Then in another terminal, start the frontend:
 
 ```bash
 cd frontend
@@ -43,45 +22,32 @@ npm install
 npm start
 ```
 
-The frontend runs on `http://localhost:3000` and proxies API requests to the backend.
+Backend runs on port 4000, frontend on port 3000.
 
-### 3. Run tests
+## Tests
 
 ```bash
 cd backend
 npm test
 ```
 
-22 unit tests cover all CRUD operations, validation rules, and error handling.
+## API
 
-## API Documentation
+The backend exposes a REST API under `/api/tasks`. You can:
 
-Full endpoint documentation is in [backend/README.md](./backend/README.md).
+- `POST /api/tasks` to create a new task
+- `GET /api/tasks` to fetch all tasks
+- `GET /api/tasks/:id` to fetch a specific one
+- `PUT /api/tasks/:id` to update a task
+- `PATCH /api/tasks/:id/status` to just change the status
+- `DELETE /api/tasks/:id` to remove a task
 
-| Method | Endpoint                | Description            |
-|--------|-------------------------|------------------------|
-| POST   | `/api/tasks`            | Create a new task      |
-| GET    | `/api/tasks`            | Retrieve all tasks     |
-| GET    | `/api/tasks/:id`        | Retrieve a task by ID  |
-| PUT    | `/api/tasks/:id`        | Update a task          |
-| PATCH  | `/api/tasks/:id/status` | Update task status     |
-| DELETE | `/api/tasks/:id`        | Delete a task          |
+More details on the request/response formats in [backend/README.md](./backend/README.md).
 
-## Tech Stack
+## Tech used
 
-- **Backend:** Node.js, Express, SQLite (sql.js), express-validator
-- **Frontend:** React 18, CSS
-- **Testing:** Jest, Supertest (22 passing tests with coverage)
-- **Other:** UUID for IDs, ISO 8601 dates, input validation, error handling
+Express and SQLite (sql.js) for the backend, React for the frontend, Jest and Supertest for tests.
 
-## Design Decisions
+I went with sql.js instead of Postgres or Mongo because there's nothing extra to install — it's pure JS. I also split app.js and server.js so tests can import the app without starting the server.
 
-- **SQLite** was chosen for simplicity — no external database server needed. The `sql.js` library is a pure JavaScript build so it runs anywhere Node.js does.
-- **Separated app.js from server.js** so the Express app can be imported directly in tests without starting a server.
-- **RESTful conventions** — proper HTTP methods, status codes (201 for creation, 204 for deletion, 400 for validation, 404 for missing resources).
-- **Validation** is handled at the middleware layer using express-validator, keeping controllers clean.
-- **Responsive CSS** with GOV.UK-inspired design language (colour palette, typography) to suit the HMCTS context.
-
-## Author
-
-Ajovwokeoghene Anuta
+Frontend styling is plain CSS, loosely based on GOV.UK design.

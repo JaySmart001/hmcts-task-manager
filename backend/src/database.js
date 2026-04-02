@@ -1,19 +1,15 @@
-const initSqlJs = require('sql.js');
-const fs = require('fs');
-const path = require('path');
+const initSqlJs = require("sql.js");
+const fs = require("fs");
+const path = require("path");
 
 let db;
 let dbPath;
 
-/**
- * Initialise the SQLite database and create the tasks table if it does not exist.
- * Pass ':memory:' for an in-memory database (useful for testing).
- */
 async function initialise(filePath) {
   const SQL = await initSqlJs();
-  dbPath = filePath || path.join(__dirname, '..', 'data', 'tasks.db');
+  dbPath = filePath || path.join(__dirname, "..", "data", "tasks.db");
 
-  if (dbPath !== ':memory:') {
+  if (dbPath !== ":memory:") {
     const dir = path.dirname(dbPath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
@@ -45,14 +41,15 @@ async function initialise(filePath) {
 
 function getDb() {
   if (!db) {
-    throw new Error('Database has not been initialised. Call initialise() first.');
+    throw new Error(
+      "Database has not been initialised. Call initialise() first.",
+    );
   }
   return db;
 }
 
-/** Persist the in-memory database to disk (no-op for :memory:). */
 function save() {
-  if (db && dbPath && dbPath !== ':memory:') {
+  if (db && dbPath && dbPath !== ":memory:") {
     const data = db.export();
     const buffer = Buffer.from(data);
     fs.writeFileSync(dbPath, buffer);
